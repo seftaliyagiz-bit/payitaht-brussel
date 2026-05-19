@@ -1,0 +1,2653 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payitaht | Restaurant Turc Authentique — Schaerbeek, Bruxelles</title>
+  <meta name="description" content="Restaurant turc authentique à Schaerbeek, Bruxelles. Cuisine traditionnelle turque, tandir, meze, kebap. Ouvert 7j/7.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' fonts.googleapis.com fonts.gstatic.com cdnjs.cloudflare.com; font-src fonts.gstatic.com cdnjs.cloudflare.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; frame-src https://www.google.com">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:title" content="Payitaht | Restaurant Turc Authentique — Schaerbeek, Bruxelles">
+  <meta property="og:description" content="Restaurant turc authentique à Schaerbeek, Bruxelles. Cuisine traditionnelle turque, tandir, meze, kebap. Ouvert 7j/7.">
+  <meta property="og:type" content="restaurant">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,500;1,600;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #F0D080;
+      --gold-dark: #A07830;
+      --black: #0a0a0a;
+      --black-mid: #111111;
+      --black-soft: #1a1a1a;
+      --text-primary: #ffffff;
+      --text-secondary: #cccccc;
+      --text-muted: #888888;
+      --gold-gradient: linear-gradient(135deg, #C9A84C, #F0D080);
+      --gold-gradient-hover: linear-gradient(135deg, #F0D080, #C9A84C);
+      --transition-fast: 0.25s ease;
+      --transition-med: 0.45s ease;
+      --transition-slow: 0.8s ease;
+      --shadow-gold: 0 4px 24px rgba(201, 168, 76, 0.18);
+      --shadow-gold-hover: 0 8px 40px rgba(201, 168, 76, 0.32);
+      --border-gold: 1px solid rgba(201, 168, 76, 0.25);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+      --section-padding: 110px 0;
+      --container-max: 1200px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: var(--font-body);
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: var(--section-padding);
+    }
+
+    .grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.45;
+    }
+
+    /* ── PROGRESS BAR ── */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: var(--gold-gradient);
+      z-index: 9999;
+      transition: width 0.08s linear;
+    }
+
+    /* ── NAVBAR ── */
+    #navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      height: 72px;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      transition: background 0.4s ease, border-bottom 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    #navbar.scrolled {
+      background: var(--black);
+      border-bottom: var(--border-gold);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 20px rgba(201, 168, 76, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      display: block;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+      transform-origin: left;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .lang-toggle {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .lang-btn {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      transition: all var(--transition-fast);
+      font-family: var(--font-body);
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      color: var(--black);
+      background: var(--gold);
+    }
+
+    .lang-btn:hover:not(.active) {
+      color: var(--gold);
+    }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 1001;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      transition: all 0.35s ease;
+      margin: 5px 0;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 7px);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -7px);
+    }
+
+    /* ── MOBILE MENU ── */
+    #mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: var(--black);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    #mobile-menu.open {
+      opacity: 1;
+    }
+
+    .mobile-nav-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      text-align: center;
+    }
+
+    .mobile-nav-links a {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: color var(--transition-fast), transform var(--transition-fast);
+      display: inline-block;
+    }
+
+    .mobile-nav-links a:hover {
+      color: var(--gold);
+      transform: translateX(8px);
+    }
+
+    .mobile-lang-toggle {
+      display: flex;
+      gap: 12px;
+    }
+
+    .mobile-lang-toggle .lang-btn {
+      font-size: 0.9rem;
+      padding: 8px 18px;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      height: 100vh;
+      min-height: 600px;
+      position: relative;
+      overflow: hidden;
+      background-image: url('hero.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.62) 60%, rgba(0,0,0,0.85) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 24px;
+      padding-top: 72px;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+
+    .hero-label {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s ease forwards 0.3s;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 10vw, 8rem);
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      text-shadow: 0 4px 40px rgba(201, 168, 76, 0.3);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s ease forwards 0.5s;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold-gradient);
+      margin: 0 auto 32px auto;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s ease forwards 0.7s;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 300;
+      color: var(--text-primary);
+      letter-spacing: 0.06em;
+      max-width: 560px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s ease forwards 0.9s;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s ease forwards 1.1s;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      color: var(--gold);
+      font-size: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.3s, bounce 2s ease-in-out infinite 1.5s;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      background: var(--gold-gradient);
+      color: var(--black);
+      font-family: var(--font-body);
+      font-weight: 600;
+      padding: 14px 36px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-gold);
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-gradient-hover);
+      box-shadow: var(--shadow-gold-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      font-family: var(--font-body);
+      font-weight: 600;
+      padding: 14px 36px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background: rgba(201, 168, 76, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* ── SECTION HEADINGS ── */
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      margin-bottom: 12px;
+      opacity: 0.8;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      color: transparent;
+      background: var(--gold-gradient);
+      background-size: 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+      line-height: 1.2;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .section-line {
+      width: 50px;
+      height: 2px;
+      background: var(--gold-gradient);
+      margin-top: 16px;
+    }
+
+    .section-line.centered {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-header {
+      margin-bottom: 56px;
+    }
+
+    .section-header.centered {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--black);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-image-wrapper {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-gold);
+      border: var(--border-gold);
+    }
+
+    .about-image-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      width: 20px;
+      height: 20px;
+      border-top: 2px solid var(--gold);
+      border-left: 2px solid var(--gold);
+      z-index: 2;
+    }
+
+    .about-image-wrapper::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 20px;
+      height: 20px;
+      border-bottom: 2px solid var(--gold);
+      border-right: 2px solid var(--gold);
+      z-index: 2;
+    }
+
+    .about-image-wrapper img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-body {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 32px;
+      margin-top: 8px;
+    }
+
+    .about-info-list {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .about-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: var(--border-gold);
+    }
+
+    .about-info-item:last-child {
+      border-bottom: none;
+    }
+
+    .about-info-item i {
+      color: var(--gold);
+      font-size: 1rem;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .about-info-item span {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .about-info-item a {
+      color: var(--gold);
+      transition: opacity var(--transition-fast);
+    }
+
+    .about-info-item a:hover {
+      opacity: 0.8;
+    }
+
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .feature-tag {
+      padding: 6px 16px;
+      border: var(--border-gold);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-family: var(--font-body);
+      transition: background var(--transition-fast);
+    }
+
+    .feature-tag:hover {
+      background: rgba(201, 168, 76, 0.08);
+    }
+
+    /* ── STATS ── */
+    #stats {
+      background: var(--black-mid);
+      border-top: var(--border-gold);
+      border-bottom: var(--border-gold);
+      padding: 80px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+    }
+
+    .stat-card {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-sep {
+      width: 30px;
+      height: 1px;
+      background: var(--gold-gradient);
+      margin: 12px auto;
+    }
+
+    .stat-label {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ── MENU ── */
+    #menu {
+      background: var(--black);
+    }
+
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 48px;
+    }
+
+    .tab-btn {
+      padding: 10px 24px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all var(--transition-fast);
+      background: transparent;
+      border: 1px solid rgba(201, 168, 76, 0.4);
+      color: var(--gold);
+      font-family: var(--font-body);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--gold-gradient);
+      color: var(--black);
+      border-color: transparent;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: rgba(201, 168, 76, 0.08);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: var(--black-mid);
+      border-radius: var(--radius-md);
+      border-top: 3px solid var(--gold);
+      padding: 24px;
+      transition: transform var(--transition-med), box-shadow var(--transition-med), border-top-color var(--transition-med), opacity var(--transition-med);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-gold-hover);
+      border-top-color: var(--gold-light);
+    }
+
+    .menu-card-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--gold-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      color: var(--black);
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .menu-card-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .menu-card-divider {
+      width: 30px;
+      height: 1px;
+      background: var(--gold-gradient);
+      margin: 12px 0;
+    }
+
+    .menu-card-sub {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    /* ── GALLERY ── */
+    #gallery {
+      background: var(--black-soft);
+    }
+
+    .gallery-grid {
+      columns: 3;
+      column-gap: 16px;
+    }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(201, 168, 76, 0.22);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-item:hover .gallery-item-overlay {
+      opacity: 1;
+    }
+
+    .gallery-item-overlay i {
+      color: white;
+      font-size: 1.5rem;
+    }
+
+    /* ── LIGHTBOX ── */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 9998;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    #lightbox.open {
+      opacity: 1;
+    }
+
+    #lightbox-img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      display: block;
+    }
+
+    #lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      color: var(--gold);
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 9999;
+      background: none;
+      border: none;
+      transition: opacity var(--transition-fast);
+      padding: 8px;
+    }
+
+    #lightbox-close:hover {
+      opacity: 0.7;
+    }
+
+    #lightbox-prev,
+    #lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 1.2rem;
+      cursor: pointer;
+      background: rgba(0, 0, 0, 0.5);
+      border: none;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition-fast);
+    }
+
+    #lightbox-prev { left: 24px; }
+    #lightbox-next { right: 24px; }
+
+    #lightbox-prev:hover,
+    #lightbox-next:hover {
+      background: rgba(201, 168, 76, 0.2);
+    }
+
+    /* ── HOURS ── */
+    #hours {
+      background: var(--black);
+    }
+
+    .hours-table {
+      max-width: 500px;
+      margin: 0 auto;
+      border: var(--border-gold);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .hours-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hours-row > div {
+      padding: 16px 20px;
+      border-bottom: var(--border-gold);
+    }
+
+    .hours-row:last-child > div {
+      border-bottom: none;
+    }
+
+    .hours-day {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .hours-time {
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: right;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .hours-row.today .hours-day {
+      background: rgba(201, 168, 76, 0.08);
+      color: var(--gold);
+      border-left: 3px solid var(--gold);
+    }
+
+    .hours-row.today .hours-time {
+      background: rgba(201, 168, 76, 0.08);
+      color: var(--gold);
+    }
+
+    .open-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--gold-gradient);
+      color: var(--black);
+      padding: 2px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials {
+      background: var(--black-mid);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .testimonial-card {
+      background: var(--black);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .testimonial-card:nth-child(1) { animation: float 4s ease-in-out 0s infinite; }
+    .testimonial-card:nth-child(2) { animation: float 4s ease-in-out 0.8s infinite; }
+    .testimonial-card:nth-child(3) { animation: float 4s ease-in-out 1.6s infinite; }
+
+    .testimonial-quote-icon {
+      color: var(--gold);
+      font-size: 1.4rem;
+      opacity: 0.6;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-text {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-divider {
+      width: 30px;
+      height: 1px;
+      background: var(--gold-gradient);
+      margin-bottom: 12px;
+    }
+
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 3px;
+    }
+
+    .testimonial-name {
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .testimonial-role {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ── RESERVATION ── */
+    #reservation {
+      background: var(--black);
+    }
+
+    .reservation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .reservation-left {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .reservation-left::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--gold-gradient);
+    }
+
+    .reservation-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      font-style: italic;
+      color: var(--gold);
+      line-height: 1.3;
+      margin-bottom: 24px;
+    }
+
+    .reservation-info {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.9;
+    }
+
+    .reservation-info a {
+      color: var(--gold);
+      transition: opacity var(--transition-fast);
+    }
+
+    .reservation-info a:hover { opacity: 0.8; }
+
+    .reservation-form-wrapper {
+      background: var(--black-mid);
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      border: var(--border-gold);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: var(--black-soft);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .form-group input.error,
+    .form-group textarea.error {
+      border-color: #e05252;
+      box-shadow: 0 0 0 3px rgba(224, 82, 82, 0.1);
+      animation: shake 0.4s ease;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-group input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.6) sepia(1) saturate(2) hue-rotate(5deg);
+      cursor: pointer;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--gold-gradient);
+      color: var(--black);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-gold-hover);
+      background: var(--gold-gradient-hover);
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--black-soft);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: var(--border-gold);
+    }
+
+    .contact-info-item:last-of-type {
+      border-bottom: none;
+      margin-bottom: 32px;
+    }
+
+    .contact-info-item i {
+      color: var(--gold);
+      font-size: 1.1rem;
+      width: 22px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .contact-info-item div {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .contact-info-item a {
+      color: var(--gold);
+      transition: opacity var(--transition-fast);
+    }
+
+    .contact-info-item a:hover { opacity: 0.8; }
+
+    .contact-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-map iframe {
+      width: 100%;
+      height: 420px;
+      border-radius: var(--radius-md);
+      border: var(--border-gold);
+      display: block;
+    }
+
+    /* ── STICKY CTA ── */
+    #sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 998;
+      background: var(--black);
+      border-top: var(--border-gold);
+      padding: 12px 20px;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .sticky-cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: opacity var(--transition-fast);
+    }
+
+    .sticky-cta-btn:hover { opacity: 0.88; }
+
+    .sticky-cta-call {
+      background: var(--gold-gradient);
+      color: var(--black);
+    }
+
+    .sticky-cta-wa {
+      background: #25D366;
+      color: white;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050505;
+      border-top: var(--border-gold);
+      padding: 48px 0 32px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .footer-tagline {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-align: center;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer-nav a {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-nav a:hover { color: var(--gold); }
+
+    .footer-socials {
+      display: flex;
+      gap: 16px;
+    }
+
+    .social-icon {
+      width: 38px;
+      height: 38px;
+      border: var(--border-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 0.9rem;
+      transition: all var(--transition-fast);
+    }
+
+    .social-icon:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .footer-divider {
+      width: 100%;
+      border: none;
+      border-top: 1px solid rgba(201, 168, 76, 0.15);
+    }
+
+    .footer-copyright {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    /* ── RESPONSIVE 768px ── */
+    @media (max-width: 768px) {
+      :root { --section-padding: 70px 0; }
+
+      .container { padding: 0 16px; }
+
+      #navbar {
+        padding: 0 20px;
+        height: 64px;
+      }
+
+      .nav-links { display: none; }
+      .nav-right .lang-toggle { display: none; }
+      .hamburger { display: flex; }
+
+      #hero { background-attachment: scroll; }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .about-image-wrapper img { height: 320px; }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+      }
+
+      .gallery-grid { columns: 2; }
+
+      .testimonials-grid { grid-template-columns: 1fr; }
+
+      .reservation-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .reservation-form-wrapper { padding: 32px 24px; }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .contact-map iframe { height: 280px; }
+
+      .footer-nav { gap: 16px; }
+
+      #sticky-cta { display: grid; }
+
+      body { padding-bottom: 80px; }
+    }
+
+    /* ── RESPONSIVE 480px ── */
+    @media (max-width: 480px) {
+      #navbar { height: 60px; }
+
+      .hero-title { font-size: 2.8rem; }
+
+      .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+      }
+
+      .btn-primary,
+      .btn-outline {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .gallery-grid { columns: 1; }
+
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ PROGRESS BAR ═══ -->
+  <div id="progress-bar" aria-hidden="true"></div>
+
+  <!-- ═══ MOBILE MENU ═══ -->
+  <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu de navigation">
+    <ul class="mobile-nav-links">
+      <li><a href="#menu"
+           data-lang-fr="Menu" data-lang-nl="Menu" data-lang-en="Menu" data-lang-tr="Menü">Menu</a></li>
+      <li><a href="#hours"
+           data-lang-fr="Horaires" data-lang-nl="Openingsuren" data-lang-en="Hours" data-lang-tr="Saatler">Horaires</a></li>
+      <li><a href="#gallery"
+           data-lang-fr="Galerie" data-lang-nl="Galerij" data-lang-en="Gallery" data-lang-tr="Galeri">Galerie</a></li>
+      <li><a href="#contact"
+           data-lang-fr="Contact" data-lang-nl="Contact" data-lang-en="Contact" data-lang-tr="İletişim">Contact</a></li>
+    </ul>
+    <div class="mobile-lang-toggle">
+      <button class="lang-btn active" data-lang="fr">FR</button>
+      <button class="lang-btn" data-lang="nl">NL</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="tr">TR</button>
+    </div>
+  </div>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav id="navbar" role="navigation" aria-label="Navigation principale">
+    <a href="#" class="nav-logo">Payitaht</a>
+    <ul class="nav-links">
+      <li><a href="#menu"
+           data-lang-fr="Menu" data-lang-nl="Menu" data-lang-en="Menu" data-lang-tr="Menü">Menu</a></li>
+      <li><a href="#hours"
+           data-lang-fr="Horaires" data-lang-nl="Openingsuren" data-lang-en="Hours" data-lang-tr="Saatler">Horaires</a></li>
+      <li><a href="#gallery"
+           data-lang-fr="Galerie" data-lang-nl="Galerij" data-lang-en="Gallery" data-lang-tr="Galeri">Galerie</a></li>
+      <li><a href="#contact"
+           data-lang-fr="Contact" data-lang-nl="Contact" data-lang-en="Contact" data-lang-tr="İletişim">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button class="lang-btn active" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="nl">NL</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="tr">TR</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section id="hero" class="grain">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-label"
+         data-lang-fr="Restaurant Turc · Schaerbeek · Bruxelles"
+         data-lang-nl="Turks Restaurant · Schaerbeek · Brussel"
+         data-lang-en="Turkish Restaurant · Schaerbeek · Brussels"
+         data-lang-tr="Türk Restoranı · Schaerbeek · Brüksel">Restaurant Turc · Schaerbeek · Bruxelles</p>
+      <h1 class="hero-title">Payitaht</h1>
+      <div class="hero-divider"></div>
+      <p class="hero-tagline"
+         data-lang-fr="Cuisine turque authentique au coeur de Schaerbeek"
+         data-lang-nl="Authentieke Turkse keuken in het hart van Schaerbeek"
+         data-lang-en="Authentic Turkish cuisine in the heart of Schaerbeek"
+         data-lang-tr="Schaerbeek'in kalbinde otantik Türk mutfağı">Cuisine turque authentique au coeur de Schaerbeek</p>
+      <div class="hero-buttons">
+        <a href="tel:+32465604489" class="btn-primary">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          <span data-lang-fr="Réserver une table" data-lang-nl="Reserveer een tafel"
+                data-lang-en="Book a table" data-lang-tr="Masa rezervasyonu">Réserver une table</span>
+        </a>
+        <a href="#menu" class="btn-outline">
+          <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+          <span data-lang-fr="Voir le menu" data-lang-nl="Bekijk het menu"
+                data-lang-en="See the menu" data-lang-tr="Menüyü gör">Voir le menu</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ═══ ABOUT ═══ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrapper reveal">
+          <img src="exterior.png" alt="Extérieur du restaurant Payitaht à Schaerbeek" loading="lazy">
+        </div>
+        <div class="about-content reveal">
+          <div class="section-header">
+            <p class="section-label"
+               data-lang-fr="Notre histoire" data-lang-nl="Ons verhaal"
+               data-lang-en="Our story" data-lang-tr="Hikayemiz">Notre histoire</p>
+            <h2 class="section-title"
+                data-lang-fr="Notre restaurant" data-lang-nl="Ons restaurant"
+                data-lang-en="Our restaurant" data-lang-tr="Restoranımız">Notre restaurant</h2>
+            <div class="section-line"></div>
+          </div>
+          <p class="about-body"
+             data-lang-fr="Un voyage culinaire turc authentique au coeur de Bruxelles. Venez découvrir nos saveurs traditionnelles dans une ambiance chaleureuse."
+             data-lang-nl="Een authentieke Turkse culinaire reis in het hart van Brussel. Ontdek onze traditionele smaken in een warme sfeer."
+             data-lang-en="An authentic Turkish culinary journey in the heart of Brussels. Come discover our traditional flavors in a warm atmosphere."
+             data-lang-tr="Brüksel'in kalbinde otantik bir Türk mutfağı yolculuğu. Sıcak bir ortamda geleneksel lezzetlerimizi keşfedin.">Un voyage culinaire turc authentique au coeur de Bruxelles. Venez découvrir nos saveurs traditionnelles dans une ambiance chaleureuse.</p>
+          <ul class="about-info-list">
+            <li class="about-info-item">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span>Chaussée de Haecht 121, 1030 Schaerbeek, Bruxelles</span>
+            </li>
+            <li class="about-info-item">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              <span><a href="tel:+32465604489">+32 465 60 44 89</a></span>
+            </li>
+            <li class="about-info-item">
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              <span data-lang-fr="Ouvert 7j/7 · Lun–Mer, Ven–Dim : 8h–23h · Jeu : 11h–22h30"
+                    data-lang-nl="Open 7/7 · Ma–Wo, Vr–Zo : 8u–23u · Do : 11u–22u30"
+                    data-lang-en="Open 7 days · Mon–Wed, Fri–Sun : 8am–11pm · Thu : 11am–10:30pm"
+                    data-lang-tr="7 gün açık · Pzt–Çar, Cu–Paz : 8–23 · Per : 11–22:30">Ouvert 7j/7 · Lun–Mer, Ven–Dim : 8h–23h · Jeu : 11h–22h30</span>
+            </li>
+          </ul>
+          <div class="feature-tags">
+            <span class="feature-tag">
+              <i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i>
+              <span data-lang-fr="Terrasse extérieure" data-lang-nl="Buitenterras"
+                    data-lang-en="Outdoor seating" data-lang-tr="Dış mekan">Terrasse extérieure</span>
+            </span>
+            <span class="feature-tag">
+              <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+              <span data-lang-fr="Options vegan" data-lang-nl="Veganistische opties"
+                    data-lang-en="Vegan options" data-lang-tr="Vegan seçenekler">Options vegan</span>
+            </span>
+            <span class="feature-tag">
+              <i class="fa-solid fa-child-reaching" aria-hidden="true"></i>
+              <span data-lang-fr="Menu enfants" data-lang-nl="Kindermenu"
+                    data-lang-en="Kids menu" data-lang-tr="Çocuk menüsü">Menu enfants</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STATS ═══ -->
+  <section id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card reveal">
+          <div class="stat-number" data-target="10" data-suffix="+">0</div>
+          <div class="stat-sep"></div>
+          <div class="stat-label"
+               data-lang-fr="Ans d'expérience" data-lang-nl="Jaar ervaring"
+               data-lang-en="Years of experience" data-lang-tr="Yıl tecrübe">Ans d'expérience</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-target="500" data-suffix="+">0</div>
+          <div class="stat-sep"></div>
+          <div class="stat-label"
+               data-lang-fr="Clients satisfaits" data-lang-nl="Tevreden gasten"
+               data-lang-en="Happy guests" data-lang-tr="Mutlu misafir">Clients satisfaits</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-target="30" data-suffix="+">0</div>
+          <div class="stat-sep"></div>
+          <div class="stat-label"
+               data-lang-fr="Plats au menu" data-lang-nl="Gerechten"
+               data-lang-en="Dishes on menu" data-lang-tr="Yemek çeşidi">Plats au menu</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number" data-static="7/7">7/7</div>
+          <div class="stat-sep"></div>
+          <div class="stat-label"
+               data-lang-fr="Jours ouverts" data-lang-nl="Dagen open"
+               data-lang-en="Days open" data-lang-tr="Gün açık">Jours ouverts</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MENU ═══ -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-header centered reveal">
+        <p class="section-label"
+           data-lang-fr="Découvrez nos saveurs" data-lang-nl="Ontdek onze smaken"
+           data-lang-en="Discover our flavors" data-lang-tr="Lezzetlerimizi keşfedin">Découvrez nos saveurs</p>
+        <h2 class="section-title"
+            data-lang-fr="Notre carte" data-lang-nl="Ons menu"
+            data-lang-en="Our menu" data-lang-tr="Menümüz">Notre carte</h2>
+        <div class="section-line centered"></div>
+      </div>
+
+      <div class="menu-tabs" role="tablist" aria-label="Catégories du menu">
+        <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">
+          <span data-lang-fr="Tout" data-lang-nl="Alles" data-lang-en="All" data-lang-tr="Tümü">Tout</span>
+        </button>
+        <button class="tab-btn" data-filter="kiremit" role="tab" aria-selected="false">
+          <span data-lang-fr="Kiremit" data-lang-nl="Kiremit" data-lang-en="Clay Pot" data-lang-tr="Kiremit">Kiremit</span>
+        </button>
+        <button class="tab-btn" data-filter="corba" role="tab" aria-selected="false">
+          <span data-lang-fr="Soupes" data-lang-nl="Soepen" data-lang-en="Soups" data-lang-tr="Çorbalar">Soupes</span>
+        </button>
+        <button class="tab-btn" data-filter="entrees" role="tab" aria-selected="false">
+          <span data-lang-fr="Entrées" data-lang-nl="Voorgerechten" data-lang-en="Starters" data-lang-tr="Ara Sıcak">Entrées</span>
+        </button>
+        <button class="tab-btn" data-filter="salades" role="tab" aria-selected="false">
+          <span data-lang-fr="Salades" data-lang-nl="Salades" data-lang-en="Salads" data-lang-tr="Salatalar">Salades</span>
+        </button>
+        <button class="tab-btn" data-filter="divers" role="tab" aria-selected="false">
+          <span data-lang-fr="Divers" data-lang-nl="Overige" data-lang-en="Others" data-lang-tr="Diğerleri">Divers</span>
+        </button>
+      </div>
+
+      <div class="menu-grid" id="menu-grid">
+        <!-- KIREMIT / AU FOUR -->
+        <div class="menu-card reveal" data-category="kiremit">
+          <div class="menu-card-icon"><i class="fa-solid fa-pepper-hot" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Et Sote</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Saute viande au four</div>
+        </div>
+        <div class="menu-card reveal" data-category="kiremit">
+          <div class="menu-card-icon"><i class="fa-solid fa-drumstick-bite" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Tavuk Sote</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Saute poulet au four</div>
+        </div>
+        <div class="menu-card reveal" data-category="kiremit">
+          <div class="menu-card-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Köfte Konfor</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Kefta au four confort</div>
+        </div>
+        <div class="menu-card reveal" data-category="kiremit">
+          <div class="menu-card-icon"><i class="fa-solid fa-fish" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Scampis</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Scampis au four</div>
+        </div>
+        <div class="menu-card reveal" data-category="kiremit">
+          <div class="menu-card-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Mantar-Kaşar</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Champignon-fromage au four</div>
+        </div>
+        <div class="menu-card reveal" data-category="kiremit">
+          <div class="menu-card-icon"><i class="fa-solid fa-fish" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Balık</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Poisson au four</div>
+        </div>
+        <div class="menu-card reveal" data-category="kiremit">
+          <div class="menu-card-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Tandir</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Viande agneau au four</div>
+        </div>
+        <div class="menu-card reveal" data-category="kiremit">
+          <div class="menu-card-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Güveç</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Güveç</div>
+        </div>
+        <div class="menu-card reveal" data-category="kiremit">
+          <div class="menu-card-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Kuru Fasülye</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Haricot sec</div>
+        </div>
+        <div class="menu-card reveal" data-category="kiremit">
+          <div class="menu-card-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Sulu Ye</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Sulu Ye</div>
+        </div>
+
+        <!-- ÇORBA / SOUPE -->
+        <div class="menu-card reveal" data-category="corba">
+          <div class="menu-card-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Mercimek</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Soupe lentilles</div>
+        </div>
+        <div class="menu-card reveal" data-category="corba">
+          <div class="menu-card-icon"><i class="fa-solid fa-drumstick-bite" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Poulet</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Soupe poulet</div>
+        </div>
+        <div class="menu-card reveal" data-category="corba">
+          <div class="menu-card-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
+          <div class="menu-card-name">İşkembe</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Soupe triple</div>
+        </div>
+        <div class="menu-card reveal" data-category="corba">
+          <div class="menu-card-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
+          <div class="menu-card-name">İncik</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Soupe jarret</div>
+        </div>
+
+        <!-- ARA SICAK / ENTRÉES CHAUDES -->
+        <div class="menu-card reveal" data-category="entrees">
+          <div class="menu-card-icon"><i class="fa-solid fa-pepper-hot" aria-hidden="true"></i></div>
+          <div class="menu-card-name">İçli Köfte</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Kofte farcis</div>
+        </div>
+        <div class="menu-card reveal" data-category="entrees">
+          <div class="menu-card-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Sigara Böreği</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Borek fromage roulé</div>
+        </div>
+        <div class="menu-card reveal" data-category="entrees">
+          <div class="menu-card-icon"><i class="fa-solid fa-fish" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Scampis à l'ail</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Scampis à l'ail</div>
+        </div>
+        <div class="menu-card reveal" data-category="entrees">
+          <div class="menu-card-icon"><i class="fa-solid fa-fish" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Scampis Maison</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Scampis Maison</div>
+        </div>
+        <div class="menu-card reveal" data-category="entrees">
+          <div class="menu-card-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Meze Tabağı</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Assiette mixte tapas</div>
+        </div>
+        <div class="menu-card reveal" data-category="entrees">
+          <div class="menu-card-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Sarma</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Feuille de vigne</div>
+        </div>
+        <div class="menu-card reveal" data-category="entrees">
+          <div class="menu-card-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Mantı</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Ravioli turc</div>
+        </div>
+
+        <!-- SALATALAR / SALADES -->
+        <div class="menu-card reveal" data-category="salades">
+          <div class="menu-card-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Çoban Salatası</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Salade berger</div>
+        </div>
+        <div class="menu-card reveal" data-category="salades">
+          <div class="menu-card-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Gavurdağı Salatası</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Noix et grenadier</div>
+        </div>
+        <div class="menu-card reveal" data-category="salades">
+          <div class="menu-card-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Roka Salatası</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Salade roquette</div>
+        </div>
+        <div class="menu-card reveal" data-category="salades">
+          <div class="menu-card-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Mevsim Salatası</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Salade saisonnière</div>
+        </div>
+        <div class="menu-card reveal" data-category="salades">
+          <div class="menu-card-icon"><i class="fa-solid fa-drumstick-bite" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Tavuk Salatası</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Salade au poulet</div>
+        </div>
+
+        <!-- DİVERS -->
+        <div class="menu-card reveal" data-category="divers">
+          <div class="menu-card-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
+          <div class="menu-card-name">Frites</div>
+          <div class="menu-card-divider"></div>
+          <div class="menu-card-sub">Frites</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GALLERY ═══ -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-header centered reveal">
+        <p class="section-label"
+           data-lang-fr="Notre cuisine en images" data-lang-nl="Onze keuken in beelden"
+           data-lang-en="Our cuisine in images" data-lang-tr="Lezzetlerimiz fotoğraflarda">Notre cuisine en images</p>
+        <h2 class="section-title"
+            data-lang-fr="Galerie" data-lang-nl="Galerij"
+            data-lang-en="Gallery" data-lang-tr="Galeri">Galerie</h2>
+        <div class="section-line centered"></div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal" data-index="0">
+          <img src="kebap.png" alt="Kebap en cours de préparation" loading="lazy">
+          <div class="gallery-item-overlay" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item reveal" data-index="1">
+          <img src="meze.png" alt="Assiette de meze turcs" loading="lazy">
+          <div class="gallery-item-overlay" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item reveal" data-index="2">
+          <img src="salata.png" alt="Salade fraîche turque" loading="lazy">
+          <div class="gallery-item-overlay" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item reveal" data-index="3">
+          <img src="tavuksiss.png" alt="Tavuk şiş grillé" loading="lazy">
+          <div class="gallery-item-overlay" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+        <div class="gallery-item reveal" data-index="4">
+          <img src="yemek.png" alt="Plat turc traditionnel" loading="lazy">
+          <div class="gallery-item-overlay" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ LIGHTBOX ═══ -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse d'images">
+    <button id="lightbox-close" aria-label="Fermer la visionneuse">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <button id="lightbox-prev" aria-label="Image précédente">
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <img id="lightbox-img" src="" alt="">
+    <button id="lightbox-next" aria-label="Image suivante">
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- ═══ HOURS ═══ -->
+  <section id="hours">
+    <div class="container">
+      <div class="section-header centered reveal">
+        <p class="section-label"
+           data-lang-fr="Quand nous rendre visite" data-lang-nl="Wanneer u ons kunt bezoeken"
+           data-lang-en="When to visit us" data-lang-tr="Bizi ne zaman ziyaret edebilirsiniz">Quand nous rendre visite</p>
+        <h2 class="section-title"
+            data-lang-fr="Horaires" data-lang-nl="Openingsuren"
+            data-lang-en="Opening Hours" data-lang-tr="Çalışma Saatleri">Horaires</h2>
+        <div class="section-line centered"></div>
+      </div>
+      <div class="hours-table reveal" id="hours-table">
+        <div class="hours-row" data-day="1">
+          <div class="hours-day"
+               data-lang-fr="Lundi" data-lang-nl="Maandag"
+               data-lang-en="Monday" data-lang-tr="Pazartesi">Lundi</div>
+          <div class="hours-time">8:00 – 23:00</div>
+        </div>
+        <div class="hours-row" data-day="2">
+          <div class="hours-day"
+               data-lang-fr="Mardi" data-lang-nl="Dinsdag"
+               data-lang-en="Tuesday" data-lang-tr="Salı">Mardi</div>
+          <div class="hours-time">8:00 – 23:00</div>
+        </div>
+        <div class="hours-row" data-day="3">
+          <div class="hours-day"
+               data-lang-fr="Mercredi" data-lang-nl="Woensdag"
+               data-lang-en="Wednesday" data-lang-tr="Çarşamba">Mercredi</div>
+          <div class="hours-time">8:00 – 23:00</div>
+        </div>
+        <div class="hours-row" data-day="4">
+          <div class="hours-day"
+               data-lang-fr="Jeudi" data-lang-nl="Donderdag"
+               data-lang-en="Thursday" data-lang-tr="Perşembe">Jeudi</div>
+          <div class="hours-time">11:00 – 22:30</div>
+        </div>
+        <div class="hours-row" data-day="5">
+          <div class="hours-day"
+               data-lang-fr="Vendredi" data-lang-nl="Vrijdag"
+               data-lang-en="Friday" data-lang-tr="Cuma">Vendredi</div>
+          <div class="hours-time">8:00 – 23:00</div>
+        </div>
+        <div class="hours-row" data-day="6">
+          <div class="hours-day"
+               data-lang-fr="Samedi" data-lang-nl="Zaterdag"
+               data-lang-en="Saturday" data-lang-tr="Cumartesi">Samedi</div>
+          <div class="hours-time">8:00 – 23:00</div>
+        </div>
+        <div class="hours-row" data-day="0">
+          <div class="hours-day"
+               data-lang-fr="Dimanche" data-lang-nl="Zondag"
+               data-lang-en="Sunday" data-lang-tr="Pazar">Dimanche</div>
+          <div class="hours-time">8:00 – 23:00</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TESTIMONIALS ═══ -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header centered reveal">
+        <p class="section-label"
+           data-lang-fr="Ce que disent nos clients" data-lang-nl="Wat onze gasten zeggen"
+           data-lang-en="What our guests say" data-lang-tr="Misafirlerimiz ne diyor">Ce que disent nos clients</p>
+        <h2 class="section-title"
+            data-lang-fr="Avis clients" data-lang-nl="Klantbeoordelingen"
+            data-lang-en="Guest reviews" data-lang-tr="Misafir yorumları">Avis clients</h2>
+        <div class="section-line centered"></div>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-quote-icon"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></div>
+          <p class="testimonial-text"
+             data-lang-fr="La meilleure cuisine turque de Bruxelles. Le tandir fond dans la bouche, les meze sont extraordinaires. On revient chaque semaine!"
+             data-lang-nl="De beste Turkse keuken van Brussel. De tandir smelt in de mond, de meze zijn buitengewoon. We komen elke week terug!"
+             data-lang-en="The best Turkish cuisine in Brussels. The tandir melts in the mouth, the meze are extraordinary. We come back every week!"
+             data-lang-tr="Brüksel'in en iyi Türk mutfağı. Tandir ağızda eriyor, mezeler olağanüstü. Her hafta geri geliyoruz!">La meilleure cuisine turque de Bruxelles. Le tandir fond dans la bouche, les meze sont extraordinaires. On revient chaque semaine!</p>
+          <div class="testimonial-divider"></div>
+          <div class="testimonial-stars" aria-label="5 étoiles">
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+          </div>
+          <div class="testimonial-name">Ahmed K.</div>
+          <div class="testimonial-role"
+               data-lang-fr="Client fidèle" data-lang-nl="Vaste klant"
+               data-lang-en="Regular guest" data-lang-tr="Sadık müşteri">Client fidèle</div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-quote-icon"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></div>
+          <p class="testimonial-text"
+             data-lang-fr="Ambiance chaleureuse et authentique, service impeccable. Chaque plat raconte une histoire. Le Güveç est incroyable!"
+             data-lang-nl="Warme en authentieke sfeer, onberispelijke service. Elk gerecht vertelt een verhaal. De Güveç is ongelooflijk!"
+             data-lang-en="Warm and authentic atmosphere, impeccable service. Every dish tells a story. The Güveç is incredible!"
+             data-lang-tr="Sıcak ve otantik ortam, kusursuz servis. Her yemek bir hikaye anlatıyor. Güveç inanılmaz!">Ambiance chaleureuse et authentique, service impeccable. Chaque plat raconte une histoire. Le Güveç est incroyable!</p>
+          <div class="testimonial-divider"></div>
+          <div class="testimonial-stars" aria-label="5 étoiles">
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+          </div>
+          <div class="testimonial-name">Marie L.</div>
+          <div class="testimonial-role"
+               data-lang-fr="Habitué" data-lang-nl="Vaste bezoeker"
+               data-lang-en="Regular" data-lang-tr="Düzenli müşteri">Habitué</div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-quote-icon"><i class="fa-solid fa-quote-left" aria-hidden="true"></i></div>
+          <p class="testimonial-text"
+             data-lang-fr="Absolument authentique. Les saveurs sont celles que j'ai découvertes en Turquie. Le Mantı est exceptionnel!"
+             data-lang-nl="Absoluut authentiek. De smaken zijn die welke ik in Turkije ontdekte. De Mantı is uitzonderlijk!"
+             data-lang-en="Absolutely authentic. The flavors are exactly those I discovered in Turkey. The Mantı is exceptional!"
+             data-lang-tr="Tamamen otantik. Tatlar Türkiye'de keşfettiklerimle aynı. Mantı olağanüstü!">Absolument authentique. Les saveurs sont celles que j'ai découvertes en Turquie. Le Mantı est exceptionnel!</p>
+          <div class="testimonial-divider"></div>
+          <div class="testimonial-stars" aria-label="5 étoiles">
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+          </div>
+          <div class="testimonial-name">Jan V.</div>
+          <div class="testimonial-role"
+               data-lang-fr="Vaste klant" data-lang-nl="Vaste klant"
+               data-lang-en="Regular guest" data-lang-tr="Sadık müşteri">Vaste klant</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ RESERVATION ═══ -->
+  <section id="reservation">
+    <div class="container">
+      <div class="reservation-grid">
+        <div class="reservation-left reveal">
+          <p class="reservation-quote"
+             data-lang-fr="Une table vous attend."
+             data-lang-nl="Een tafel wacht op u."
+             data-lang-en="A table awaits you."
+             data-lang-tr="Sizi bir masa bekliyor.">Une table vous attend.</p>
+          <p class="reservation-info">
+            <i class="fa-solid fa-location-dot" aria-hidden="true" style="color:var(--gold);margin-right:8px;"></i>Chaussée de Haecht 121, 1030 Schaerbeek<br><br>
+            <i class="fa-solid fa-phone" aria-hidden="true" style="color:var(--gold);margin-right:8px;"></i><a href="tel:+32465604489">+32 465 60 44 89</a>
+          </p>
+        </div>
+        <div class="reservation-form-wrapper reveal">
+          <form id="reservation-form" novalidate>
+            <div class="form-group">
+              <label for="res-name"
+                     data-lang-fr="Votre nom" data-lang-nl="Uw naam"
+                     data-lang-en="Your name" data-lang-tr="Adınız">Votre nom</label>
+              <input type="text" id="res-name" name="name" required autocomplete="name"
+                     data-placeholder-fr="Jean Dupont"
+                     data-placeholder-nl="Jan Jansen"
+                     data-placeholder-en="John Smith"
+                     data-placeholder-tr="Ahmet Yılmaz"
+                     placeholder="Jean Dupont">
+            </div>
+            <div class="form-group">
+              <label for="res-date"
+                     data-lang-fr="Date souhaitée" data-lang-nl="Gewenste datum"
+                     data-lang-en="Preferred date" data-lang-tr="Tercih edilen tarih">Date souhaitée</label>
+              <input type="date" id="res-date" name="date" required>
+            </div>
+            <div class="form-group">
+              <label for="res-guests"
+                     data-lang-fr="Nombre de personnes" data-lang-nl="Aantal personen"
+                     data-lang-en="Number of guests" data-lang-tr="Kişi sayısı">Nombre de personnes</label>
+              <input type="number" id="res-guests" name="guests" min="1" max="20" required
+                     data-placeholder-fr="2"
+                     data-placeholder-nl="2"
+                     data-placeholder-en="2"
+                     data-placeholder-tr="2"
+                     placeholder="2">
+            </div>
+            <div class="form-group">
+              <label for="res-message"
+                     data-lang-fr="Message (optionnel)" data-lang-nl="Bericht (optioneel)"
+                     data-lang-en="Message (optional)" data-lang-tr="Mesaj (isteğe bağlı)">Message (optionnel)</label>
+              <textarea id="res-message" name="message" rows="4"
+                        data-placeholder-fr="Allergie, occasion spéciale..."
+                        data-placeholder-nl="Allergie, speciale gelegenheid..."
+                        data-placeholder-en="Allergy, special occasion..."
+                        data-placeholder-tr="Alerji, özel durum..."
+                        placeholder="Allergie, occasion spéciale..."></textarea>
+            </div>
+            <button type="submit" class="form-submit">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              <span data-lang-fr="Réserver via WhatsApp"
+                    data-lang-nl="Reserveren via WhatsApp"
+                    data-lang-en="Book via WhatsApp"
+                    data-lang-tr="WhatsApp ile rezervasyon">Réserver via WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT ═══ -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-left reveal">
+          <div class="section-header">
+            <p class="section-label"
+               data-lang-fr="Venez nous voir" data-lang-nl="Kom ons bezoeken"
+               data-lang-en="Come visit us" data-lang-tr="Bizi ziyaret edin">Venez nous voir</p>
+            <h2 class="section-title"
+                data-lang-fr="Contact & Réservation" data-lang-nl="Contact & Reservering"
+                data-lang-en="Contact & Reservation" data-lang-tr="İletişim & Rezervasyon">Contact & Réservation</h2>
+            <div class="section-line"></div>
+          </div>
+          <div class="contact-info-item">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <div>Chaussée de Haecht 121<br>1030 Schaerbeek, Bruxelles</div>
+          </div>
+          <div class="contact-info-item">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <div><a href="tel:+32465604489">+32 465 60 44 89</a></div>
+          </div>
+          <div class="contact-info-item">
+            <i class="fa-solid fa-clock" aria-hidden="true"></i>
+            <div data-lang-fr="Ouvert 7j/7 · Lun–Mer, Ven–Dim : 8h–23h · Jeu : 11h–22h30"
+                 data-lang-nl="Open 7/7 · Ma–Wo, Vr–Zo : 8u–23u · Do : 11u–22u30"
+                 data-lang-en="Open 7 days · Mon–Wed, Fri–Sun : 8am–11pm · Thu : 11am–10:30pm"
+                 data-lang-tr="7 gün açık · Pzt–Çar, Cu–Paz : 8–23 · Per : 11–22:30">Ouvert 7j/7 · Lun–Mer, Ven–Dim : 8h–23h · Jeu : 11h–22h30</div>
+          </div>
+          <div class="contact-info-item">
+            <i class="fa-solid fa-star" aria-hidden="true"></i>
+            <div data-lang-fr="Terrasse extérieure · Options vegan · Menu enfants"
+                 data-lang-nl="Buitenterras · Veganistische opties · Kindermenu"
+                 data-lang-en="Outdoor seating · Vegan options · Kids menu"
+                 data-lang-tr="Dış mekan oturma · Vegan seçenekler · Çocuk menüsü">Terrasse extérieure · Options vegan · Menu enfants</div>
+          </div>
+          <div class="contact-buttons">
+            <a href="tel:+32465604489" class="btn-primary">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              <span data-lang-fr="Appeler maintenant" data-lang-nl="Nu bellen"
+                    data-lang-en="Call now" data-lang-tr="Hemen ara">Appeler maintenant</span>
+            </a>
+            <a href="https://wa.me/32465604489" target="_blank" rel="noopener noreferrer" class="btn-outline">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="contact-map reveal">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2518.3!2d4.3796!3d50.8627!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c3c3db92e81a57%3A0x5a3e2adebe5a78f5!2sChaussee%20de%20Haecht%20121%2C%201030%20Schaerbeek!5e0!3m2!1sfr!2sbe!4v1716100000000"
+            width="100%"
+            height="420"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Localisation de Payitaht — Chaussée de Haecht 121, Schaerbeek"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STICKY MOBILE CTA ═══ -->
+  <div id="sticky-cta" aria-hidden="true">
+    <a href="tel:+32465604489" class="sticky-cta-btn sticky-cta-call">
+      <i class="fa-solid fa-phone" aria-hidden="true"></i>
+      <span data-lang-fr="Appeler" data-lang-nl="Bellen"
+            data-lang-en="Call" data-lang-tr="Ara">Appeler</span>
+    </a>
+    <a href="https://wa.me/32465604489" target="_blank" rel="noopener noreferrer" class="sticky-cta-btn sticky-cta-wa">
+      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      WhatsApp
+    </a>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Payitaht</div>
+        <p class="footer-tagline"
+           data-lang-fr="Cuisine turque authentique au coeur de Schaerbeek"
+           data-lang-nl="Authentieke Turkse keuken in het hart van Schaerbeek"
+           data-lang-en="Authentic Turkish cuisine in the heart of Schaerbeek"
+           data-lang-tr="Schaerbeek'in kalbinde otantik Türk mutfağı">Cuisine turque authentique au coeur de Schaerbeek</p>
+        <nav class="footer-nav" aria-label="Navigation pied de page">
+          <a href="#menu"
+             data-lang-fr="Menu" data-lang-nl="Menu"
+             data-lang-en="Menu" data-lang-tr="Menü">Menu</a>
+          <a href="#hours"
+             data-lang-fr="Horaires" data-lang-nl="Openingsuren"
+             data-lang-en="Hours" data-lang-tr="Saatler">Horaires</a>
+          <a href="#gallery"
+             data-lang-fr="Galerie" data-lang-nl="Galerij"
+             data-lang-en="Gallery" data-lang-tr="Galeri">Galerie</a>
+          <a href="#contact"
+             data-lang-fr="Contact" data-lang-nl="Contact"
+             data-lang-en="Contact" data-lang-tr="İletişim">Contact</a>
+        </nav>
+        <div class="footer-socials">
+          <a href="#" class="social-icon" aria-label="Instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="#" class="social-icon" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+          </a>
+          <a href="#" class="social-icon" aria-label="TripAdvisor">
+            <i class="fa-brands fa-tripadvisor" aria-hidden="true"></i>
+          </a>
+        </div>
+        <hr class="footer-divider">
+        <p class="footer-copyright"
+           data-lang-fr="© 2026 Payitaht. Tous droits réservés. Site réalisé par Digital Growth Partner."
+           data-lang-nl="© 2026 Payitaht. Alle rechten voorbehouden. Website door Digital Growth Partner."
+           data-lang-en="© 2026 Payitaht. All rights reserved. Website by Digital Growth Partner."
+           data-lang-tr="© 2026 Payitaht. Tüm hakları saklıdır. Web sitesi Digital Growth Partner tarafından.">© 2026 Payitaht. Tous droits réservés. Site réalisé par Digital Growth Partner.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ── PROGRESS BAR ── */
+      const progressBar = document.getElementById('progress-bar');
+      window.addEventListener('scroll', function () {
+        const scrolled = window.scrollY;
+        const maxScroll = document.body.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? (scrolled / maxScroll) * 100 : 0;
+        progressBar.style.width = pct + '%';
+      }, { passive: true });
+
+      /* ── NAVBAR SCROLL STATE ── */
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', function () {
+        navbar.classList.toggle('scrolled', window.scrollY > 80);
+      }, { passive: true });
+
+      /* ── HAMBURGER / MOBILE MENU ── */
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      function openMobileMenu() {
+        mobileMenu.style.display = 'flex';
+        requestAnimationFrame(function () {
+          mobileMenu.classList.add('open');
+        });
+        hamburger.classList.add('open');
+        hamburger.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMobileMenu() {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        setTimeout(function () {
+          mobileMenu.style.display = 'none';
+        }, 350);
+      }
+
+      hamburger.addEventListener('click', function () {
+        if (hamburger.classList.contains('open')) {
+          closeMobileMenu();
+        } else {
+          openMobileMenu();
+        }
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && hamburger.classList.contains('open')) {
+          closeMobileMenu();
+        }
+      });
+
+      /* ── LANGUAGE SYSTEM ── */
+      var currentLang = localStorage.getItem('payitaht_lang') || 'fr';
+
+      function applyLang(lang) {
+        currentLang = lang;
+
+        document.querySelectorAll('[data-lang-' + lang + ']').forEach(function (el) {
+          var val = el.getAttribute('data-lang-' + lang);
+          if (val !== null) {
+            el.textContent = val;
+          }
+        });
+
+        document.querySelectorAll('[data-placeholder-' + lang + ']').forEach(function (el) {
+          var val = el.getAttribute('data-placeholder-' + lang);
+          if (val !== null) {
+            el.placeholder = val;
+          }
+        });
+
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+
+        document.documentElement.lang = lang;
+        localStorage.setItem('payitaht_lang', lang);
+
+        /* re-apply open badge text if present */
+        var badge = document.querySelector('.open-badge');
+        if (badge) {
+          var badgeText = { fr: 'Ouvert maintenant', nl: 'Nu open', en: 'Open now', tr: 'Şu an açık' };
+          badge.textContent = badgeText[lang] || badgeText.fr;
+        }
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLang(btn.getAttribute('data-lang'));
+        });
+      });
+
+      /* ── INTERSECTION OBSERVER: REVEAL ── */
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(function (el, globalIndex) {
+        var siblings = Array.from(el.parentElement.children).filter(function (c) {
+          return c.classList.contains('reveal');
+        });
+        var siblingIndex = siblings.indexOf(el);
+        if (siblingIndex > 0 && siblingIndex < 7) {
+          el.style.transitionDelay = (siblingIndex * 0.1) + 's';
+        }
+        revealObserver.observe(el);
+      });
+
+      /* ── COUNTER ANIMATION ── */
+      function easeOutQuart(t) {
+        return 1 - Math.pow(1 - t, 4);
+      }
+
+      function runCounter(el) {
+        if (el.dataset.static) return;
+        var target = parseInt(el.getAttribute('data-target'), 10);
+        var suffix = el.getAttribute('data-suffix') || '';
+        var duration = 1800;
+        var startTime = null;
+
+        function step(timestamp) {
+          if (!startTime) startTime = timestamp;
+          var elapsed = timestamp - startTime;
+          var progress = Math.min(elapsed / duration, 1);
+          var eased = easeOutQuart(progress);
+          var current = Math.round(eased * target);
+          el.textContent = current + suffix;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      var counterObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            runCounter(entry.target);
+            counterObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      document.querySelectorAll('.stat-number').forEach(function (el) {
+        counterObserver.observe(el);
+      });
+
+      /* ── MENU TAB FILTER ── */
+      var tabBtns = document.querySelectorAll('.tab-btn');
+      var menuCards = document.querySelectorAll('.menu-card');
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabBtns.forEach(function (b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          var filter = btn.getAttribute('data-filter');
+          var visibleIndex = 0;
+
+          menuCards.forEach(function (card) {
+            var category = card.getAttribute('data-category');
+            var isMatch = filter === 'all' || category === filter;
+
+            if (isMatch) {
+              card.style.display = 'block';
+              card.style.transitionDelay = (visibleIndex * 0.06) + 's';
+              requestAnimationFrame(function () {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0) scale(1)';
+              });
+              visibleIndex++;
+            } else {
+              card.style.transitionDelay = '0s';
+              card.style.opacity = '0';
+              card.style.transform = 'translateY(10px) scale(0.95)';
+              var capturedCard = card;
+              var capturedFilter = filter;
+              setTimeout(function () {
+                if (capturedCard.getAttribute('data-category') !== capturedFilter && capturedFilter !== 'all') {
+                  capturedCard.style.display = 'none';
+                }
+              }, 350);
+            }
+          });
+        });
+      });
+
+      /* ── GALLERY LIGHTBOX ── */
+      var galleryImages = [
+        { src: 'kebap.png', alt: 'Kebap en cours de préparation' },
+        { src: 'meze.png', alt: 'Assiette de meze turcs' },
+        { src: 'salata.png', alt: 'Salade fraîche turque' },
+        { src: 'tavuksiss.png', alt: 'Tavuk şiş grillé' },
+        { src: 'yemek.png', alt: 'Plat turc traditionnel' }
+      ];
+
+      var currentLightboxIndex = 0;
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxClose = document.getElementById('lightbox-close');
+      var lightboxPrev = document.getElementById('lightbox-prev');
+      var lightboxNext = document.getElementById('lightbox-next');
+
+      function openLightbox(index) {
+        currentLightboxIndex = index;
+        lightboxImg.src = galleryImages[index].src;
+        lightboxImg.alt = galleryImages[index].alt;
+        lightbox.style.display = 'flex';
+        requestAnimationFrame(function () {
+          lightbox.classList.add('open');
+        });
+        document.body.style.overflow = 'hidden';
+        lightboxClose.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+        setTimeout(function () {
+          lightbox.style.display = 'none';
+          lightboxImg.src = '';
+          lightboxImg.alt = '';
+        }, 300);
+      }
+
+      function showLightboxPrev() {
+        currentLightboxIndex = (currentLightboxIndex - 1 + galleryImages.length) % galleryImages.length;
+        lightboxImg.src = galleryImages[currentLightboxIndex].src;
+        lightboxImg.alt = galleryImages[currentLightboxIndex].alt;
+      }
+
+      function showLightboxNext() {
+        currentLightboxIndex = (currentLightboxIndex + 1) % galleryImages.length;
+        lightboxImg.src = galleryImages[currentLightboxIndex].src;
+        lightboxImg.alt = galleryImages[currentLightboxIndex].alt;
+      }
+
+      document.querySelectorAll('.gallery-item').forEach(function (item) {
+        item.addEventListener('click', function () {
+          openLightbox(parseInt(item.getAttribute('data-index'), 10));
+        });
+        item.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(parseInt(item.getAttribute('data-index'), 10));
+          }
+        });
+      });
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightboxPrev.addEventListener('click', showLightboxPrev);
+      lightboxNext.addEventListener('click', showLightboxNext);
+
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showLightboxPrev();
+        if (e.key === 'ArrowRight') showLightboxNext();
+      });
+
+      var touchStartX = 0;
+      lightbox.addEventListener('touchstart', function (e) {
+        touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      lightbox.addEventListener('touchend', function (e) {
+        var diff = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) showLightboxNext();
+          else showLightboxPrev();
+        }
+      });
+
+      /* ── HOURS: TODAY HIGHLIGHT & OPEN BADGE ── */
+      function setupHours() {
+        var now = new Date();
+        var day = now.getDay();
+        var currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+        var hoursData = {
+          0: { open: 8 * 60, close: 23 * 60 },
+          1: { open: 8 * 60, close: 23 * 60 },
+          2: { open: 8 * 60, close: 23 * 60 },
+          3: { open: 8 * 60, close: 23 * 60 },
+          4: { open: 11 * 60, close: 22 * 60 + 30 },
+          5: { open: 8 * 60, close: 23 * 60 },
+          6: { open: 8 * 60, close: 23 * 60 }
+        };
+
+        document.querySelectorAll('.hours-row').forEach(function (row) {
+          var rowDay = parseInt(row.getAttribute('data-day'), 10);
+          if (rowDay === day) {
+            row.classList.add('today');
+            var schedule = hoursData[day];
+            var isOpen = currentMinutes >= schedule.open && currentMinutes < schedule.close;
+            if (isOpen) {
+              var timeEl = row.querySelector('.hours-time');
+              var badge = document.createElement('span');
+              badge.className = 'open-badge';
+              var badgeText = { fr: 'Ouvert maintenant', nl: 'Nu open', en: 'Open now', tr: 'Şu an açık' };
+              badge.textContent = badgeText[currentLang] || badgeText.fr;
+              timeEl.appendChild(badge);
+            }
+          }
+        });
+      }
+
+      /* ── RESERVATION FORM ── */
+      var reservationForm = document.getElementById('reservation-form');
+      var resDateInput = document.getElementById('res-date');
+
+      var todayDate = new Date();
+      var yyyy = todayDate.getFullYear();
+      var mm = String(todayDate.getMonth() + 1).padStart(2, '0');
+      var dd = String(todayDate.getDate()).padStart(2, '0');
+      var todayStr = yyyy + '-' + mm + '-' + dd;
+      resDateInput.min = todayStr;
+
+      reservationForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var nameInput = document.getElementById('res-name');
+        var dateInput = document.getElementById('res-date');
+        var guestsInput = document.getElementById('res-guests');
+        var messageInput = document.getElementById('res-message');
+
+        nameInput.classList.remove('error');
+        dateInput.classList.remove('error');
+        guestsInput.classList.remove('error');
+
+        var isValid = true;
+
+        var nameVal = nameInput.value.trim();
+        if (!nameVal || nameVal.length < 2) {
+          nameInput.classList.add('error');
+          isValid = false;
+        }
+
+        var dateVal = dateInput.value;
+        if (!dateVal || dateVal < todayStr) {
+          dateInput.classList.add('error');
+          isValid = false;
+        }
+
+        var guestsVal = parseInt(guestsInput.value, 10);
+        if (isNaN(guestsVal) || guestsVal < 1 || guestsVal > 20) {
+          guestsInput.classList.add('error');
+          isValid = false;
+        }
+
+        if (!isValid) return;
+
+        var messageVal = messageInput.value.trim();
+
+        var labelMap = {
+          fr: { name: 'Nom', date: 'Date', guests: 'Personnes', message: 'Message', header: 'Réservation Payitaht' },
+          nl: { name: 'Naam', date: 'Datum', guests: 'Personen', message: 'Bericht', header: 'Reservering Payitaht' },
+          en: { name: 'Name', date: 'Date', guests: 'Guests', message: 'Message', header: 'Payitaht Reservation' },
+          tr: { name: 'Ad', date: 'Tarih', guests: 'Kişi', message: 'Mesaj', header: 'Payitaht Rezervasyon' }
+        };
+        var labels = labelMap[currentLang] || labelMap.fr;
+
+        var lines = [
+          labels.header,
+          labels.name + ': ' + nameVal,
+          labels.date + ': ' + dateVal,
+          labels.guests + ': ' + guestsVal
+        ];
+        if (messageVal) {
+          lines.push(labels.message + ': ' + messageVal);
+        }
+
+        var waText = encodeURIComponent(lines.join('\n'));
+        window.open('https://wa.me/32465604489?text=' + waText, '_blank', 'noopener,noreferrer');
+      });
+
+      /* ── INIT ── */
+      applyLang(currentLang);
+      setupHours();
+
+    })();
+  </script>
+</body>
+</html>
