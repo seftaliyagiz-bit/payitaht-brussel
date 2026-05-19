@@ -1470,33 +1470,6 @@
 
       .menu-grid { grid-template-columns: 1fr; }
     }
-
-    /* ── SPA ROUTER ── */
-    [data-page] {
-      display: none;
-    }
-
-    [data-page].active {
-      display: block;
-      animation: fadeInPage 0.5s ease forwards;
-    }
-
-    @keyframes fadeInPage {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .nav-links a.nav-active {
-      color: var(--gold);
-    }
-
-    .nav-links a.nav-active::after {
-      transform: scaleX(1);
-    }
-
-    .mobile-nav-links a.nav-active {
-      color: var(--gold);
-    }
   </style>
 </head>
 <body>
@@ -1507,13 +1480,13 @@
   <!-- ═══ MOBILE MENU ═══ -->
   <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu de navigation">
     <ul class="mobile-nav-links">
-      <li><a href="#menu" data-nav="menu"
+      <li><a href="#menu"
            data-lang-fr="Menu" data-lang-nl="Menu" data-lang-en="Menu" data-lang-tr="Menü">Menu</a></li>
-      <li><a href="#horaires" data-nav="horaires"
+      <li><a href="#hours"
            data-lang-fr="Horaires" data-lang-nl="Openingsuren" data-lang-en="Hours" data-lang-tr="Saatler">Horaires</a></li>
-      <li><a href="#galerie" data-nav="galerie"
+      <li><a href="#gallery"
            data-lang-fr="Galerie" data-lang-nl="Galerij" data-lang-en="Gallery" data-lang-tr="Galeri">Galerie</a></li>
-      <li><a href="#contact" data-nav="contact"
+      <li><a href="#contact"
            data-lang-fr="Contact" data-lang-nl="Contact" data-lang-en="Contact" data-lang-tr="İletişim">Contact</a></li>
     </ul>
     <div class="mobile-lang-toggle">
@@ -1528,13 +1501,13 @@
   <nav id="navbar" role="navigation" aria-label="Navigation principale">
     <a href="#" class="nav-logo">Payitaht</a>
     <ul class="nav-links">
-      <li><a href="#menu" data-nav="menu"
+      <li><a href="#menu"
            data-lang-fr="Menu" data-lang-nl="Menu" data-lang-en="Menu" data-lang-tr="Menü">Menu</a></li>
-      <li><a href="#horaires" data-nav="horaires"
+      <li><a href="#hours"
            data-lang-fr="Horaires" data-lang-nl="Openingsuren" data-lang-en="Hours" data-lang-tr="Saatler">Horaires</a></li>
-      <li><a href="#galerie" data-nav="galerie"
+      <li><a href="#gallery"
            data-lang-fr="Galerie" data-lang-nl="Galerij" data-lang-en="Gallery" data-lang-tr="Galeri">Galerie</a></li>
-      <li><a href="#contact" data-nav="contact"
+      <li><a href="#contact"
            data-lang-fr="Contact" data-lang-nl="Contact" data-lang-en="Contact" data-lang-tr="İletişim">Contact</a></li>
     </ul>
     <div class="nav-right">
@@ -1553,7 +1526,7 @@
   </nav>
 
   <!-- ═══ HERO ═══ -->
-  <section id="hero" class="grain" data-page="home">
+  <section id="hero" class="grain">
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <p class="hero-label"
@@ -1574,7 +1547,7 @@
           <span data-lang-fr="Réserver une table" data-lang-nl="Reserveer een tafel"
                 data-lang-en="Book a table" data-lang-tr="Masa rezervasyonu">Réserver une table</span>
         </a>
-        <a href="#menu" data-nav="menu" class="btn-outline">
+        <a href="#menu" class="btn-outline">
           <i class="fa-solid fa-utensils" aria-hidden="true"></i>
           <span data-lang-fr="Voir le menu" data-lang-nl="Bekijk het menu"
                 data-lang-en="See the menu" data-lang-tr="Menüyü gör">Voir le menu</span>
@@ -1587,7 +1560,7 @@
   </section>
 
   <!-- ═══ ABOUT ═══ -->
-  <section id="about" data-page="home">
+  <section id="about">
     <div class="container">
       <div class="about-grid">
         <div class="about-image-wrapper reveal">
@@ -1648,7 +1621,7 @@
   </section>
 
   <!-- ═══ STATS ═══ -->
-  <section id="stats" data-page="home">
+  <section id="stats">
     <div class="container">
       <div class="stats-grid">
         <div class="stat-card reveal">
@@ -1684,7 +1657,7 @@
   </section>
 
   <!-- ═══ MENU ═══ -->
-  <section id="menu" data-page="menu">
+  <section id="menu">
     <div class="container">
       <div class="section-header centered reveal">
         <p class="section-label"
@@ -1894,7 +1867,7 @@
   </section>
 
   <!-- ═══ GALLERY ═══ -->
-  <section id="gallery" data-page="galerie">
+  <section id="gallery">
     <div class="container">
       <div class="section-header centered reveal">
         <p class="section-label"
@@ -1945,7 +1918,7 @@
   </div>
 
   <!-- ═══ HOURS ═══ -->
-  <section id="hours" data-page="horaires">
+  <section id="hours">
     <div class="container">
       <div class="section-header centered reveal">
         <p class="section-label"
@@ -2004,7 +1977,7 @@
   </section>
 
   <!-- ═══ TESTIMONIALS ═══ -->
-  <section id="testimonials" data-page="horaires">
+  <section id="testimonials">
     <div class="container">
       <div class="section-header centered reveal">
         <p class="section-label"
@@ -2081,7 +2054,7 @@
   </section>
 
   <!-- ═══ RESERVATION ═══ -->
-  <section id="reservation" data-page="reservation">
+  <section id="reservation">
     <div class="container">
       <div class="reservation-grid">
         <div class="reservation-left reveal">
@@ -2150,7 +2123,7 @@
   </section>
 
   <!-- ═══ CONTACT ═══ -->
-  <section id="contact" data-page="contact">
+  <section id="contact">
     <div class="container">
       <div class="contact-grid">
         <div class="contact-left reveal">
@@ -2236,16 +2209,16 @@
            data-lang-en="Authentic Turkish cuisine in the heart of Schaerbeek"
            data-lang-tr="Schaerbeek'in kalbinde otantik Türk mutfağı">Cuisine turque authentique au coeur de Schaerbeek</p>
         <nav class="footer-nav" aria-label="Navigation pied de page">
-          <a href="#menu" data-nav="menu"
+          <a href="#menu"
              data-lang-fr="Menu" data-lang-nl="Menu"
              data-lang-en="Menu" data-lang-tr="Menü">Menu</a>
-          <a href="#horaires" data-nav="horaires"
+          <a href="#hours"
              data-lang-fr="Horaires" data-lang-nl="Openingsuren"
              data-lang-en="Hours" data-lang-tr="Saatler">Horaires</a>
-          <a href="#galerie" data-nav="galerie"
+          <a href="#gallery"
              data-lang-fr="Galerie" data-lang-nl="Galerij"
              data-lang-en="Gallery" data-lang-tr="Galeri">Galerie</a>
-          <a href="#contact" data-nav="contact"
+          <a href="#contact"
              data-lang-fr="Contact" data-lang-nl="Contact"
              data-lang-en="Contact" data-lang-tr="İletişim">Contact</a>
         </nav>
@@ -2679,86 +2652,9 @@
         window.open('https://wa.me/32465604489?text=' + waText, '_blank', 'noopener,noreferrer');
       });
 
-      /* ── SPA ROUTER ── */
-      var statsAnimated = false;
-
-      function navigateTo(page) {
-        /* Validate page name against known pages */
-        var validPages = ['home', 'menu', 'galerie', 'horaires', 'reservation', 'contact'];
-        if (validPages.indexOf(page) === -1) page = 'home';
-
-        /* Hide all pages */
-        document.querySelectorAll('[data-page]').forEach(function (el) {
-          el.classList.remove('active');
-        });
-
-        /* Show target page(s) — multiple sections can share the same data-page */
-        var targets = document.querySelectorAll('[data-page="' + page + '"]');
-        targets.forEach(function (el) {
-          el.classList.add('active');
-        });
-
-        window.scrollTo(0, 0);
-
-        /* Update URL hash without triggering hashchange loop */
-        var newHash = page === 'home' ? '' : page;
-        if (window.location.hash.replace('#', '') !== newHash) {
-          history.pushState(null, '', newHash ? '#' + newHash : window.location.pathname);
-        }
-
-        /* Update active nav indicator on all data-nav links */
-        document.querySelectorAll('[data-nav]').forEach(function (a) {
-          a.classList.toggle('nav-active', a.getAttribute('data-nav') === page);
-        });
-
-        /* Trigger reveal animations for sections that were hidden */
-        setTimeout(function () {
-          targets.forEach(function (pageEl) {
-            pageEl.querySelectorAll('.reveal').forEach(function (el) {
-              el.classList.add('visible');
-            });
-          });
-        }, 80);
-
-        /* Run counter animation once when home/stats becomes visible */
-        if (page === 'home' && !statsAnimated) {
-          statsAnimated = true;
-          setTimeout(function () {
-            document.querySelectorAll('.stat-number').forEach(function (el) {
-              runCounter(el);
-            });
-          }, 300);
-        }
-      }
-
-      /* Intercept all data-nav link clicks */
-      document.addEventListener('click', function (e) {
-        var link = e.target.closest('[data-nav]');
-        if (!link) return;
-        e.preventDefault();
-        var page = link.getAttribute('data-nav');
-        navigateTo(page);
-        /* Close mobile menu if open */
-        if (hamburger.classList.contains('open')) {
-          closeMobileMenu();
-        }
-      });
-
-      /* Handle browser back/forward */
-      window.addEventListener('popstate', function () {
-        var page = window.location.hash.replace('#', '') || 'home';
-        navigateTo(page);
-      });
-
       /* ── INIT ── */
       applyLang(currentLang);
       setupHours();
-
-      /* Read hash on first load and navigate */
-      (function () {
-        var initPage = window.location.hash.replace('#', '') || 'home';
-        navigateTo(initPage);
-      })();
 
     })();
   </script>
