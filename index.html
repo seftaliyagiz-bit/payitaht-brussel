@@ -314,11 +314,10 @@
       height: 100vh;
       min-height: 600px;
       position: relative;
-      overflow: hidden;
       background-image: url('hero.png');
       background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
+      background-position: center top;
+      background-attachment: scroll;
     }
 
     .hero-overlay {
@@ -1408,7 +1407,7 @@
       .nav-right .lang-toggle { display: none; }
       .hamburger { display: flex; }
 
-      #hero { background-attachment: scroll; }
+      /* parallax disabled on mobile — handled by JS guard */
 
       .about-grid {
         grid-template-columns: 1fr;
@@ -2247,6 +2246,16 @@
   <script>
     (function () {
       'use strict';
+
+      /* ── HERO PARALLAX ── */
+      var hero = document.getElementById('hero');
+      function parallaxHero() {
+        hero.style.backgroundPositionY = (window.scrollY * 0.45) + 'px';
+      }
+      var isMobile = window.matchMedia('(max-width: 768px)').matches;
+      if (!isMobile) {
+        window.addEventListener('scroll', parallaxHero, { passive: true });
+      }
 
       /* ── PROGRESS BAR ── */
       const progressBar = document.getElementById('progress-bar');
